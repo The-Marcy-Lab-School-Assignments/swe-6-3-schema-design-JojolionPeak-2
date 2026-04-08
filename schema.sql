@@ -51,7 +51,7 @@ CREATE TABLE songs (
 CREATE TABLE playlist_songs (
   playlist_song_id SERIAL PRIMARY KEY,
   playlist_id INTEGER REFERENCES playlists(playlist_id),
-  artist_id INTEGER REFERENCES artists(artist_id)
+  song_id INTEGER REFERENCES songs(song_id)
 );
 
 -- ============================================================
@@ -76,7 +76,7 @@ INSERT INTO songs (name, artist_id) VALUES
   ('Wake Up', 3),
   ('Rebellion (Lies)', 3);
 
-INSERT INTO playlist_songs (playlist_id, artist_id) VALUES
+INSERT INTO playlist_songs (playlist_id, song_id) VALUES
   (1, 3),
   (2, 1),
   (3, 2);
